@@ -77,7 +77,8 @@
 
   <!-- ================= DESKTOP SCENE ================= -->
   <div class="eqt-desktop">
-      <svg id="eqt-scene" viewBox="0 0 1456 780" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated timeline of Equip's company milestones from 2015 to 2025">      <defs>
+    <svg id="eqt-scene" viewBox="0 0 1456 819" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated timeline of Equip's company milestones from 2015 to 2025">
+      <defs>
         <linearGradient id="eqt-ribbonGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1456" y2="0">
           <stop offset="0"    stop-color="#a8935a" stop-opacity="0.55"/>
           <stop offset="0.14" stop-color="#a8935a"/>
@@ -152,6 +153,7 @@
     color: var(--eqt-text);
     overflow: hidden;
     font-family: var(--eqt-sans);
+    box-sizing: border-box;               /* ensures the section's padding is included in its fixed height */
   }
   .eqt-section * { box-sizing: border-box; }
 
@@ -173,16 +175,22 @@
   .eqt-replay:focus-visible { outline: 2px solid var(--eqt-gold-deep); outline-offset: 3px; }
 
   /* ---------------- Desktop ---------------- */
-    /* ---------------- Desktop ---------------- */
-  .eqt-desktop { display: block; padding-top: clamp(1rem, 10vh, 13.5rem); }
+  .eqt-desktop { display: block; }
   .eqt-desktop svg { display: block; width: 100%; height: 100%; }
   .eqt-replay-desktop { position: absolute; top: 20px; right: 28px; z-index: 5; }
 
   .eqt-mobile-head, .eqt-mobile-stage { display: none; }
 
   @media (min-width: 901px) and (min-aspect-ratio: 1/1) {
-    /* Full-viewport height minus the site header (set via --eqt-offset by JS) */
-    .eqt-section { height: calc(100vh - var(--eqt-offset)); height: calc(100dvh - var(--eqt-offset)); min-height: 520px; }
+    /* Exactly one full screen tall (same rule as the standalone version).
+       The SVG's viewBox is the 1456x819 design space the JS draws in, so with "meet"
+       it scales up to fill this box. Do NOT subtract the header height here: that is
+       what made the scene shrink and left empty beige below and at the sides. */
+    .eqt-section {
+      height: 100vh;
+      height: 100dvh;
+      min-height: 520px;
+    }
     .eqt-desktop { height: 100%; }
   }
 
