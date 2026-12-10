@@ -12,6 +12,14 @@
     { "name": "AICC", "image": "assets/logos/aicc.avif" },
     { "name": "ACADES", "image": "assets/logos/acades.avif" },
     { "name": "The Salvation Army", "image": "assets/logos/salvation-army.avif" },
-    { "name": "Genesis", "image": "assets/logos/genesis.avif" }
+    { "name": "Genesis", "image": "assets/logos/genesis.avif" },
+    { "name": "DFID", "image": "assets/logos/DFID.avif"},
+    { "name": "TFAC", "image": "assets/logos/TFAC.avif"},
+    { "name": "UNESCO", "image": "assets/logos/UNESCO.avif"},
+    { "name": "AWDF", "image": "assets/logos/AWDF.avif"},
+    { "name": "GC", "image": "assets/logos/GC.avif"},
+    { "name": "GOETHE", "image": "assets/logos/goethe.avif"},
+    { "name": "MHUB", "image": "assets/logos/mhub.avif"},
+    { "name": "AAA", "image": "assets/logos/AAA.avif"}
   ]
 }

@@ -38,10 +38,10 @@ export function getServiceColor(serviceSlug) {
 }
 
 /* Plain-text snippet from the case study's body prose.
-   Uses the first populated of challenge/approach/solution/results,
+   Uses the first populated of description/challenge/approach/results,
    strips HTML tags, collapses whitespace. The card clamps to 3 lines. */
 function cardDescription(cs){
-  const raw = cs.challenge || cs.approach || cs.solution || cs.results || cs.summary || '';
+  const raw = cs.description || cs.challenge || cs.approach || cs.results || cs.summary || '';
   return String(raw)
     .replace(/<[^>]*>/g, ' ')
     .replace(/\s+/g, ' ')
@@ -58,7 +58,7 @@ function escapeHtml(s){
 
 export function renderCaseStudyCard(cs, { link = true } = {}) {
   const color = getServiceColor(cs.serviceSlug);
-  const studyUrl = ROOT + `case-study.html?id=${cs.id}`;
+  const studyUrl = ROOT + `case-studies/${cs.id}/`;
   const description = cardDescription(cs);
   const serviceName = String(cs.eyebrow || '').split('•')[0].trim();
 
@@ -84,12 +84,12 @@ export function renderCaseStudyCard(cs, { link = true } = {}) {
 
 /* Listing page for a project's department, used by the "← Back to projects" link. */
 const SERVICE_LISTINGS = {
-  'business-development': 'services/business-development.html',
-  'research-project-management': 'services/research-project-management.html',
-  'data-division': 'services/data-division.html'
+  'business-development': 'services/business-development',
+  'research-project-management': 'services/research-project-management',
+  'data-division': 'services/data-division'
 };
 export function caseStudyListingHref(serviceSlug) {
-  return ROOT + (SERVICE_LISTINGS[serviceSlug] || 'services/business-development.html');
+  return ROOT + (SERVICE_LISTINGS[serviceSlug] || 'services/business-development');
 }
 
 /* Sort key for ordering projects newest → oldest.
@@ -141,12 +141,27 @@ export function renderCaseStudyDetail(cs, related) {
       ${cs.coverCaption ? `<figcaption class="image-caption">${cs.coverCaption}</figcaption>` : ''}
     </figure>` : '';
 
+  /* Story order: what the project is → the problem → what we did → what changed.
+     A section is skipped when its field is empty. */
   const sections = [
+    ['Description', cs.description],
     ['The Challenge', cs.challenge],
     ['Our Approach', cs.approach],
-    ['The Solution', cs.solution],
     ['Results & Impact', cs.results]
   ].filter(([, body]) => body);
+
+  /* Metric strip renders only when the case study actually has metrics.
+     Entries without a metrics field (e.g. newer RPM projects) skip it. */
+  const metricsBlock = Array.isArray(cs.metrics) && cs.metrics.length ? `
+          <div class="metric-row" style="display:flex; gap:2rem; justify-content:center; margin-top:2rem; flex-wrap:wrap;">
+            ${cs.metrics.map(m => `
+              <div style="text-align:center; min-width:120px;">
+                <b style="font-family:var(--font-display); font-size:var(--step-3); color:var(--soft-gold);">${m.value}</b>
+                <div style="font-size:.85rem; color:rgba(246,244,238,.7);">${m.label}</div>
+                <div style="font-size:.75rem; color:rgba(246,244,238,.5);">${m.description}</div>
+              </div>
+            `).join('')}
+          </div>` : '';
 
   return `
     <section class="hero hero--compact ${accentClass} hero--case-study" data-hero>
@@ -156,15 +171,7 @@ export function renderCaseStudyDetail(cs, related) {
           <span class="hero-eyebrow">${cs.eyebrow}</span>
           <h1>${cs.title}</h1>
           <p class="hero-lede" style="max-width:60ch; margin-inline:auto;">${cs.client} • ${cs.period} • ${cs.location}</p>
-          <div class="metric-row" style="display:flex; gap:2rem; justify-content:center; margin-top:2rem; flex-wrap:wrap;">
-            ${cs.metrics.map(m => `
-              <div style="text-align:center; min-width:120px;">
-                <b style="font-family:var(--font-display); font-size:var(--step-3); color:var(--soft-gold);">${m.value}</b>
-                <div style="font-size:.85rem; color:rgba(246,244,238,.7);">${m.label}</div>
-                <div style="font-size:.75rem; color:rgba(246,244,238,.5);">${m.description}</div>
-              </div>
-            `).join('')}
-          </div>
+          ${metricsBlock}
         </div>
       </div>
     </section>
@@ -190,7 +197,7 @@ export function renderCaseStudyDetail(cs, related) {
         ${siblings.length ? `
         <div style="margin-top:3rem;">
           <h2>More Projects</h2>
-          <div class="grid grid-3" data-cs-more></div>
+          <div class="grid grid-3" data-cs-more>${siblings.slice(0, CS_PER_PAGE).map(c => renderCaseStudyCard(c, { link: true })).join('')}</div>
           <nav class="up-pagination" data-cs-pagination aria-label="More projects pages" hidden>
             <button type="button" class="up-page-btn" data-cs-prev aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="1.5"/></svg></button>
             <span class="up-page-info" data-cs-page-info aria-live="polite"></span>

@@ -13,7 +13,7 @@
         "src": "assets/images/updates/fuel.avif",
         "alt": "A fuel pump at a service station",
         "caption": "Pump prices across the African countries in our tracker. Every litre Malawi pumps begins its journey on a ship.",
-        "portalUrl": "services/data-division.html#item-fuel-africa"
+        "portalUrl": "services/data-division#item-fuel-africa"
       },
       "sections": [
         {
@@ -27,7 +27,7 @@
             "src": "assets/data-division/fuel-africa.avif",
             "alt": "A chart of fuel pump prices by country",
             "caption": "Pump prices in US dollars per litre across the tracker's countries. Landlocked economies sit consistently toward the top of the range.",
-            "portalUrl": "services/data-division.html#item-fuel-africa"
+            "portalUrl": "services/data-division#item-fuel-africa"
           }
         },
         {
@@ -54,7 +54,7 @@
         "src": "assets/images/updates/sme-formalization.avif",
         "alt": "A small business owner at her shop counter",
         "caption": "A trading business in one of Malawi's commercial centres. Whether it appears in any official register is another question entirely.",
-        "portalUrl": "services/data-division.html#item-sme-formalisation"
+        "portalUrl": "services/data-division#item-sme-formalisation"
       },
       "sections": [
         {
@@ -68,7 +68,7 @@
             "src": "assets/data-division/sme-formalisation.avif",
             "alt": "A chart comparing SME formalisation rates across countries",
             "caption": "Formalisation outcomes across the four economies in our comparison. The pattern is regional; the magnitude is not.",
-            "portalUrl": "services/data-division.html#item-sme-formalisation"
+            "portalUrl": "services/data-division#item-sme-formalisation"
           }
         },
         {
@@ -95,7 +95,7 @@
         "src": "assets/data-division/mec-chairpersons.avif",
         "alt": "A chronological timeline of leadership positions",
         "caption": "Every chairperson of the Malawi Electoral Commission, laid out by years served. The full interactive timeline lives in the Data Division portal.",
-        "portalUrl": "services/data-division.html#item-mec-chairpersons"
+        "portalUrl": "services/data-division#item-mec-chairpersons"
       },
       "sections": [
         {
@@ -109,7 +109,7 @@
             "src": "assets/data-division/mec-chairpersons.avif",
             "alt": "A timeline graphic showing successive commission chairs and their years of service",
             "caption": "Successive MEC chairpersons and their years of service. Gaps and overlaps mark transitions and reconstitutions, not errors.",
-            "portalUrl": "services/data-division.html#item-mec-chairpersons"
+            "portalUrl": "services/data-division#item-mec-chairpersons"
           }
         },
         {
@@ -135,7 +135,7 @@
         "src": "assets/images/updates/savings-behaviour.avif",
         "alt": "People at a community savings group meeting",
         "caption": "A village savings group meeting. For many Malawian households, the group is not a substitute for a bank — it is the bank.",
-        "portalUrl": "services/data-division.html#item-savings-behaviour"
+        "portalUrl": "services/data-division#item-savings-behaviour"
       },
       "sections": [
         {
@@ -149,7 +149,7 @@
             "src": "assets/data-division/savings-behaviour.avif",
             "alt": "A chart showing where households keep their savings",
             "caption": "Where households keep their savings, by share of households. Informal groups and cash at home remain at the centre of the picture.",
-            "portalUrl": "services/data-division.html#item-savings-behaviour"
+            "portalUrl": "services/data-division#item-savings-behaviour"
           }
         },
         {

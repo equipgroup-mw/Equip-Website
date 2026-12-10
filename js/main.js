@@ -345,7 +345,7 @@
     const hero = document.querySelector('[data-hero]');
     if(!hero) return;
 
-    const isContact = window.location.pathname.includes('contact.html');
+    const isContact = /\/contact(\.html)?\/?$/.test(window.location.pathname);
     if(isContact){
       header.classList.add('solid');
       header.classList.remove('is-hidden');
@@ -376,16 +376,66 @@
      nested pages because injectPartial rewrites root-absolute hrefs to be
      relative to the page. */
   function setActiveNavLink(){
-    const currentPath = window.location.pathname;
+    /* Compare paths without ".html", the index page name or a trailing slash, so
+       /work, /work.html and /work/ all count as the same page (Cloudflare
+       serves the clean form; Live Server serves the .html form). */
+    const norm = (p) => p.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+    const currentPath = norm(window.location.pathname);
     document.querySelectorAll('#mainNav a[href], .mobile-nav-link[href]').forEach(a=>{
       try{
         const hrefPath = new URL(a.href, window.location.href).pathname;
-        a.setAttribute('aria-current', hrefPath === currentPath ? 'page' : null);
+        if(norm(hrefPath) === currentPath) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
       }catch(e){
         /* ignore unparseable hrefs */
       }
     });
   }
+
+  /* ------------------------------------------------------------------ */
+  /* "Coming soon" links                                                 */
+  /* Links to a site that is not live yet show a small notice instead of  */
+  /* opening a dead page. When the site launches, empty this list (or     */
+  /* remove its host); no other file needs to change. Any link can also   */
+  /* opt in with a data-coming-soon attribute.                            */
+  /* ------------------------------------------------------------------ */
+  const COMING_SOON_HOSTS = ['clickbait-beta.vercel.app'];
+  const COMING_SOON_TEXT = 'Website coming soon…';
+
+  function isComingSoon(a){
+    if(a.hasAttribute('data-coming-soon')) return true;
+    try{
+      return COMING_SOON_HOSTS.includes(new URL(a.href, window.location.href).hostname);
+    }catch(e){ return false; }
+  }
+
+  let toastTimer = null;
+  function showToast(text){
+    let t = document.getElementById('comingSoonToast');
+    if(!t){
+      t = document.createElement('div');
+      t.id = 'comingSoonToast';
+      t.setAttribute('role', 'status');
+      t.setAttribute('aria-live', 'polite');
+      t.style.cssText = 'position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1rem);z-index:100000;' +
+        'background:#0d2136;color:#f6f4ee;border:1px solid #a8935a;padding:.85rem 1.5rem;border-radius:6px;' +
+        'font:600 .95rem/1.3 "Libre Franklin",system-ui,sans-serif;box-shadow:0 12px 30px rgba(7,16,25,.35);' +
+        'opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;max-width:90vw;text-align:center;';
+      document.body.appendChild(t);
+    }
+    t.textContent = text;
+    requestAnimationFrame(() => { t.style.opacity = '1'; t.style.transform = 'translate(-50%,0)'; });
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translate(-50%,1rem)'; }, 3200);
+  }
+
+  // Delegated, so it also covers links injected later (header, footer, menus).
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if(!a || !isComingSoon(a)) return;
+    e.preventDefault();
+    showToast(COMING_SOON_TEXT);
+  });
 
   document.addEventListener('DOMContentLoaded', async () => {
     await injectPartial('#header-slot', 'partials/header.html');

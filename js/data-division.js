@@ -8,6 +8,16 @@
  */
 (function(){
   const ROOT = document.documentElement.dataset.root || '';
+  /* Each item has its own real page at /portal/<id>/ (built by
+     scripts/build.mjs). Opening a card pushes that URL while the popup is
+     showing, so every popup is shareable and indexable. HUB_PATH is where we
+     return on close; ASSET_BASE is an absolute copy of ROOT so images and
+     links keep working after the address bar changes depth. Both are
+     captured once, before anything is pushed. */
+  const HUB_PATH = window.location.pathname + window.location.search;
+  let ASSET_BASE = ROOT;
+  try { ASSET_BASE = new URL(ROOT || './', window.location.href).href; } catch(err) {}
+  const PORTAL_ITEM_RE = /\/portal\/([^/]+)\/?$/;
   /* Site typeface for every chart, set once through the chart library's
      global defaults so future charts inherit it too. */
   try {
@@ -971,7 +981,7 @@ function cartesianValueScales(tickSize, unit){
     if(!item.link || item.link === '#') return null;
     const href = item.link;
     if(isExternalUrl(href)) return { href, external: true };
-    return { href: ROOT + href.replace(/^\//, ''), external: false };
+    return { href: ASSET_BASE + href.replace(/^\//, ''), external: false };
   }
 
   function ensureModal(){
@@ -1010,7 +1020,7 @@ function cartesianValueScales(tickSize, unit){
         : `<div class="dd-fallback">Visual coming soon</div>`;
     } else if(item.type === 'image'){
       inner = item.image
-        ? `<img src="${ROOT}${String(item.image).replace(/^\//, '')}" alt="${esc(item.title)}" loading="lazy">`
+        ? `<img src="${ASSET_BASE}${String(item.image).replace(/^\//, '')}" alt="${esc(item.title)}" loading="lazy">`
         : `<div class="dd-fallback">Visual coming soon</div>`;
     } else if(item.type === 'dashboard'){
       if(isPlaceholderUrl(item.embedUrl)){
@@ -1140,8 +1150,23 @@ function cartesianValueScales(tickSize, unit){
     document.body.style.paddingRight = prevBodyPaddingRight;
   }
 
+  function portalURL(id){
+    return id ? ASSET_BASE + 'portal/' + encodeURIComponent(id) + '/' : HUB_PATH;
+  }
+
+  /* Id of the item whose real URL is in the address bar, or ''. */
+  function modalIdFromPath(){
+    const m = PORTAL_ITEM_RE.exec(window.location.pathname || '');
+    if(!m) return '';
+    let id = m[1];
+    try { id = decodeURIComponent(id); } catch(err) {}
+    return findItem(id) ? id : '';
+  }
+
+  /* Keeps the name setHash so the call sites read the same; it now writes
+     the item's real page URL (/portal/<id>/) instead of a #item- fragment. */
   function setHash(id, mode){
-    const url = id ? `#item-${id}` : window.location.pathname + window.location.search;
+    const url = portalURL(id);
     suppressHashChange = true;
     try {
       if(mode === 'push') history.pushState({ ddItem: id || null }, '', url);
@@ -1272,7 +1297,7 @@ function cartesianValueScales(tickSize, unit){
       setTimeout(clearStale, 240);
     }
     unlockBodyScroll();
-    if(!opts.fromPop && (window.location.hash || '').indexOf('#item-') === 0){
+    if(!opts.fromPop && modalIdFromPath()){
       setHash(null, 'replace');
     }
     if(modalOpener && document.contains(modalOpener)){
@@ -1307,7 +1332,10 @@ function cartesianValueScales(tickSize, unit){
       });
       window.addEventListener('popstate', () => {
         if(suppressHashChange) return;
-        if(modalOpenId && (window.location.hash || '').indexOf('#item-') !== 0){
+        const id = modalIdFromPath();
+        if(id){
+          if(modalOpenId !== id) openDetail(id, { pushHash: false });
+        } else if(modalOpenId){
           closeDetail({ fromPop: true });
         }
       });
@@ -1315,9 +1343,12 @@ function cartesianValueScales(tickSize, unit){
   }
 
   function openFromHash(){
+    /* Old links used #item-<id>; the popup now lives at /portal/<id>/.
+       Open it and quietly swap the address to the new form. */
     const m = (window.location.hash || '').match(/^#item-(.+)$/);
     if(!m) return false;
-    const id = decodeURIComponent(m[1]);
+    let id = m[1];
+    try { id = decodeURIComponent(id); } catch(err) {}
     if(!findItem(id)) return false;
     const portalTab = document.querySelector('.dd-tab-btn[data-view="portal"]');
     if(portalTab && portalTab.getAttribute('aria-selected') !== 'true'){
@@ -1336,6 +1367,7 @@ function cartesianValueScales(tickSize, unit){
       draw();
     }
     openDetail(id, { pushHash: false });
+    setHash(id, 'replace');
     return true;
   }
 
@@ -1576,6 +1608,9 @@ function cartesianValueScales(tickSize, unit){
   }
 
   async function init(){
+    /* Standalone /portal/<id>/ pages load this file only for the chart
+       builders exposed below; they have no catalogue to draw. */
+    if(!document.getElementById('ddGrid')) return;
     const res = await fetch(ROOT + 'data/data-division.json');
     const json = await res.json();
     ALL_ITEMS = json.items;

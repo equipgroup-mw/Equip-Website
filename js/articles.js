@@ -74,6 +74,13 @@ function imgSrc(src) {
   return ROOT + String(src || '').replace(/^\//, '');
 }
 
+/* portalUrl values written as "services/data-division#item-<id>" (or the old
+   ".html#item-<id>" form) point at that item's own page, portal/<id>/. */
+function portalHref(url) {
+  const m = /#item-([^#?]+)$/.exec(String(url || ''));
+  return m ? imgSrc(`portal/${m[1]}/`) : imgSrc(url);
+}
+
 /* One captioned story figure. Only ever called with a real image object, so
    imageless sections produce no figure element and no gap. An optional
    portalUrl renders a same-tab "Explore in the Data Division portal →" link
@@ -84,7 +91,7 @@ function storyFigure(img, cover) {
     <figure class="${cover ? 'article-cover' : 'article-figure'}">
       <img src="${imgSrc(img.src)}" alt="${esc(img.alt)}" loading="lazy" onerror="this.closest('figure').style.display='none'">
       <figcaption class="image-caption">${esc(img.caption)}</figcaption>
-      ${img.portalUrl ? `<p class="portal-link"><a href="${imgSrc(img.portalUrl)}">Explore in the Data Division portal →</a></p>` : ''}
+      ${img.portalUrl ? `<p class="portal-link"><a href="${portalHref(img.portalUrl)}">Explore in the Data Division portal →</a></p>` : ''}
     </figure>`;
 }
 
@@ -99,7 +106,7 @@ export function latestArticles(articles, currentId, limit) {
 }
 
 export function renderArticleCard(article) {
-  const studyUrl = ROOT + `article.html?id=${article.id}`;
+  const studyUrl = ROOT + `articles/${article.id}/`;
   const img = article.mainImage || {};
   return `
     <article class="card update-card">
@@ -150,7 +157,7 @@ export function renderArticleDetail(article, articles) {
     <section class="section">
       <div class="container">
         <div class="article-column">
-          <p class="article-backlink"><a href="${imgSrc('updates/index.html')}">← Back to updates</a></p>
+          <p class="article-backlink"><a href="${imgSrc('updates/')}">← Back to updates</a></p>
           <div class="article-byline-row">
             <p class="article-byline">${fmtArticleDate(article.date)} · By ${esc(author)}</p>
             <button type="button" class="btn-share" data-share-open>Share</button>
@@ -194,7 +201,7 @@ export function renderNotFound() {
       <p class="hero-eyebrow">Article</p>
       <h1>Article not found</h1>
       <p style="color:var(--ink-soft); max-width:52ch;">We couldn't find the article you're looking for. It may have been moved or the link may be incomplete.</p>
-      <p><a class="btn btn-gold" href="${imgSrc('updates/index.html')}">← Back to updates</a></p>
+      <p><a class="btn btn-gold" href="${imgSrc('updates/')}">← Back to updates</a></p>
     </div></section>`;
 }
 

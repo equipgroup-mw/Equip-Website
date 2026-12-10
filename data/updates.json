@@ -28,9 +28,9 @@
     {
       "id": "start-build-grow",
       "title": "Start. Build. Grow. Podcast",
-      "description": "Raw, practical conversations with Malawian founders about what it really takes to build and scale.",
+      "description": "Exploring the realities of starting, building and growing a business in Malawi through conversations with entrepreneurs, business leaders and industry experts.",
       "coverArt": "assets/images/updates/equip-podcast1.avif",
-      "people": ["Rollins Chitika"],
+      "people": ["Equip Group"],
       "links": { "spotify": "https://open.spotify.com/show/7FfGHGdnobPUSU8JuHdB8K", "youtube": "https://youtube.com/playlist?list=PLfWzEuMTRU8c&si=OozEnSv5cLMWbh8b", "applePodcasts": "https://podcasts.apple.com/us/podcast/start-build-grow-podcast/id6817039751" }
     }
   ],
@@ -65,7 +65,7 @@
       "date": "2025-08-15",
       "excerpt": "We're looking for a short-term M&E specialist to support an agribusiness programme evaluation. Applications open to independent consultants and firms.",
       "image": "assets/images/updates/opportunity-me.jpg",
-      "link": "/contact.html",
+      "link": "/contact",
       "deadline": "2025-09-30"
     },
     {
@@ -220,7 +220,7 @@
       "type": "podcast",
       "seriesId": "start-build-grow",
       "episodeNumber": 1,
-      "title": "Starting a business in Malawi",
+      "title": "Starting a business in Malawi (featuring Rollins Chitika)",
       "date": "2026-09-28",
       "excerpt": "Conversations that equip you to start, build, and grow.",
       "image": "assets/images/updates/equip-podcast1.avif",
@@ -243,7 +243,7 @@
       "type": "podcast",
       "seriesId": "start-build-grow",
       "episodeNumber": 2,
-      "title": "Choose your hard",
+      "title": "Choose your hard (featuring Rollins Chitika)",
       "date": "2026-10-26",
       "excerpt": "Starting a business is hard. So is not starting one. Choose your hard.",
       "image": "assets/images/updates/equip-podcast1.avif",
