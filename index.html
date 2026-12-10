@@ -96,11 +96,11 @@
     </div>
     <div class="hero-inner">
       <div class="hero-content">
-        <h1>Empowering ambition. Delivering results.</h1>
-        <p class="hero-lede">We help businesses start, build, and grow. Whether you're launching your first venture or scaling operations shaped by national policy, we partner with you to turn strategy into action.</p>
+        <h1>We help businesses start, build, and grow.</h1>
+        <p class="hero-lede">We work with businesses at different stages, providing practical guidance, expertise and support to help them overcome challenges, make informed decisions and achieve their goals.</p>
         <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem;">
           <a href="#services" class="btn btn-gold">Explore our services</a>
-          <a href="contact.html" class="btn btn-outline" style="color:var(--cream);">Let's talk</a>
+          <a href="contact" class="btn btn-outline" style="color:var(--cream);">Let's talk</a>
         </div>
       </div>
     </div>
@@ -110,13 +110,13 @@
 <!-- SERVICES — full-viewport-height cards -->
   <section class="section services-hero-section" id="services" style="padding:0;">
     <div class="services-hero-grid">
-      <a href="services/business-development.html" class="service-hero-card" style="background-image:url('assets/images/service-bd.avif');">
+      <a href="services/business-development" class="service-hero-card" style="background-image:url('assets/images/service-bd.avif');">
         <div class="service-hero-overlay"></div>
         <video class="service-hero-video" autoplay muted loop playsinline preload="auto"><source src="assets/videos/service-bd.webm" type="video/webm"></video>
         <div class="service-hero-content">
           <hr class="rule" style="background:var(--soft-gold)">
           <h3>Business Development</h3>
-          <p>From vision to impact, we guide your startup's journey to lasting growth.</p>
+          <p>We help businesses identify opportunities, strengthen their operations, attract investment and prepare for growth.</p>
         </div>
       </a>
       <a href="https://clickbait-beta.vercel.app/" target="_blank" rel="noopener" class="service-hero-card" style="background-image:url('assets/images/service-ckb.avif');">
@@ -128,22 +128,22 @@
           <p>Our sister company for brand, content and growth marketing that stops the scroll.</p>
         </div>
       </a>
-      <a href="services/research-project-management.html" class="service-hero-card" style="background-image:url('assets/images/service-rpm.avif');">
+      <a href="services/research-project-management" class="service-hero-card" style="background-image:url('assets/images/service-rpm.avif');">
         <div class="service-hero-overlay"></div>
         <video class="service-hero-video" autoplay muted loop playsinline preload="auto"><source src="assets/videos/service-rpm.webm" type="video/webm"></video>
         <div class="service-hero-content">
           <hr class="rule" style="background:var(--soft-gold)">
           <h3>Research &amp; Project Management</h3>
-          <p>We design and deliver projects that work — meaningful, practical, built for impact.</p>
+          <p>We design, plan, coordinate and manage projects, ensuring resources are used well and objectives are achieved.</p>
         </div>
       </a>
-      <a href="services/data-division.html" class="service-hero-card" style="background-image:url('assets/images/service-data.avif');">
+      <a href="services/data-division" class="service-hero-card" style="background-image:url('assets/images/service-data.avif');">
         <div class="service-hero-overlay"></div>
         <video class="service-hero-video" autoplay muted loop playsinline preload="auto"><source src="assets/videos/service-data.webm" type="video/webm"></video>
         <div class="service-hero-content">
           <hr class="rule" style="background:var(--soft-gold)">
           <h3>Data<br>Division</h3>
-          <p>We turn complex data into clear, compelling insight that drives smarter decisions.</p>
+          <p>We collect, analyse and present data in a way that helps organisations make informed decisions and track progress.</p>
         </div>
       </a>
     </div>
@@ -156,7 +156,7 @@
   <!-- STATS BAND -->
   <section class="section stats-section" style="padding:0; background:var(--light-beige);">
     <div class="container">
-      <div class="section-head"><div><hr class="rule"><h2>Equip by the numbers</h2><p>A track record built on measurable impact across Malawi's economy.</p></div></div>
+      <div class="section-head"><div><hr class="rule"><h2>Equip by the numbers</h2><p>These numbers reflect the businesses we support, the projects we deliver and the partnerships we build across Malawi and beyond.</p></div></div>
       <div class="stat-cards">
         <div class="stat-card" style="background:var(--navy);">
           <b class="stat-num">$3M+</b>
@@ -195,7 +195,7 @@
     <div class="container">
       <div class="section-head">
         <div><hr class="rule"><h2>Updates</h2></div>
-        <a href="updates/index.html" class="btn btn-outline" style="color:var(--navy); border-color:var(--navy);">See all updates →</a>
+        <a href="updates/" class="btn btn-outline" style="color:var(--navy); border-color:var(--navy);">See all updates →</a>
       </div>
       <div class="grid grid-3" id="homeUpdatesPreview"></div>
     </div>
@@ -205,7 +205,7 @@
   <section style="padding-block:4rem; border-top:1px solid rgba(246,244,238,.12); background-image: url('assets/images/discover.webp'); background-size: cover; background-position: center;">
     <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem;">
       <h3 class="mt-0" style="max-width:26ch; color:#a8935a;">Discover tailored business solutions</h3>
-      <a href="contact.html" class="btn btn-gold">Let's talk</a>
+      <a href="contact" class="btn btn-gold">Let's talk</a>
     </div>
   </section>
 
@@ -214,7 +214,7 @@
     <div class="container">
       <div class="section-head">
         <div><hr class="rule"><h2>What our clients say</h2></div>
-        <a href="contact.html" style="color:var(--navy); font-weight:600;">Let's work together →</a>
+        <a href="contact" style="color:var(--navy); font-weight:600;">Let's work together →</a>
       </div>
       <div data-testimonials></div>
     </div>
@@ -331,7 +331,7 @@
     // Per-item CTA — same branch order as updates.js card() so label + dest match.
     const ctaFor = it => {
       const modalId = it.id || slug(it.title);
-      const hashHref = `updates/index.html#${encodeURIComponent(modalId)}`;
+      const hashHref = `updates/#${encodeURIComponent(modalId)}`;
       if(it.type === 'podcast')      return { label: '▶ Listen Now', href: hashHref };
       if(it.type === 'webinar')      return { label: webinarUpcoming(it.date) ? 'Register Now' : '▶ Watch Now', href: hashHref };
       if(it.type === 'opportunity'){

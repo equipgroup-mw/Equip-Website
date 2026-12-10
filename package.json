@@ -1,0 +1,15 @@
+{
+  "name": "equip-site2",
+  "version": "1.0.0",
+  "description": "A static rebuild of equipgroup.co, structured so **content lives in plain JSON files** and the HTML/CSS/JS is the \"template.\" Anyone comfortable editing a spreadsheet can publish a new testimonial, dataset, or blog post without touching code. When you're ready for the React version, this same JSON can be fetched by (or copied into) that app — nothing here is thrown away.",
+  "main": "extract-critical-css.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "playwright": "^1.64.1"
+  }
+}

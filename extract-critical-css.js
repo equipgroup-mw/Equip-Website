@@ -15,14 +15,14 @@ const path = require('path');
 
 // Pages to extract critical CSS for
 const pages = [
-  { file: 'index.html', url: 'http://localhost:8080/index.html' },
-  { file: 'about.html', url: 'http://localhost:8080/about.html' },
-  { file: 'contact.html', url: 'http://localhost:8080/contact.html' },
-  { file: 'case-study.html', url: 'http://localhost:8080/case-study.html?id=colead' },
-  { file: 'services/business-development.html', url: 'http://localhost:8080/services/business-development.html' },
-  { file: 'services/research-project-management.html', url: 'http://localhost:8080/services/research-project-management.html' },
-  { file: 'services/data-division.html', url: 'http://localhost:8080/services/data-division.html' },
-  { file: 'updates/index.html', url: 'http://localhost:8080/updates/index.html' },
+  { file: './', url: 'http://localhost:8080/index.html' },
+  { file: 'about', url: 'http://localhost:8080/about.html' },
+  { file: 'contact', url: 'http://localhost:8080/contact.html' },
+  { file: 'case-study', url: 'http://localhost:8080/case-study.html?id=colead' },
+  { file: 'services/business-development', url: 'http://localhost:8080/services/business-development.html' },
+  { file: 'services/research-project-management', url: 'http://localhost:8080/services/research-project-management.html' },
+  { file: 'services/data-division', url: 'http://localhost:8080/services/data-division.html' },
+  { file: 'updates/', url: 'http://localhost:8080/updates/index.html' },
 ];
 
 async function extractCriticalCSS() {

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equip Evolution Timeline — Maximized Viewport</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* EQUIP primary brand palette */
+      --equip-navy: #0d2136;
+      --equip-navy-deep: #081827;
+      --equip-gold: #a8935a;
+      --equip-gold-light: #c6b27d;
+      --equip-text: #f4f1eb;
+      --equip-text-muted: #d8dce0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--equip-navy);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* =========================================================
+       SECTION WRAPPER (Desktop: 100vh/dvh Full Screen Lock)
+       ========================================================= */
+    .equip-timeline-section {
+      width: 100%;
+      background-color: var(--equip-navy);
+      color: var(--equip-text);
+      overflow: hidden;
+    }
+
+    .equip-timeline-container {
+      width: 100%;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .equip-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .equip-timeline-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(28px, 3vw, 48px);
+      line-height: 1.12;
+      font-weight: 400;
+      color: var(--equip-text);
+      letter-spacing: -0.025em;
+      text-align: left;
+    }
+
+    /* Short gold rule above the title, matching the EQUIP website section accent */
+    .equip-timeline-title::before {
+      content: '';
+      display: block;
+      width: 58px;
+      height: 3px;
+      margin: 0 0 16px;
+      background: var(--equip-gold);
+    }
+
+    .replay-btn {
+      /* EQUIP website .btn + .btn-outline treatment */
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .9rem 1.6rem;
+      border: 1px solid currentColor;
+      border-radius: 2px;
+      background: transparent;
+      color: var(--equip-text);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: transform .35s cubic-bezier(.16,1,.3,1),
+                  box-shadow .35s ease,
+                  background-color .3s ease,
+                  color .3s ease,
+                  border-color .3s ease;
+    }
+
+    .replay-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 42px rgba(7,16,25,.32);
+      background: rgba(255,255,255,.08);
+    }
+
+    .replay-btn:active {
+      transform: translateY(0) scale(.98);
+      box-shadow: 0 6px 18px rgba(7,16,25,.25);
+    }
+
+    .replay-btn:focus-visible {
+      outline: 2px solid var(--equip-gold-light);
+      outline-offset: 3px;
+    }
+
+    /* =========================================================
+       DESKTOP VIEW (> 900px): MAXIMIZED WIDTH & HEIGHT
+       ========================================================= */
+    @media (min-width: 901px) {
+      .equip-timeline-section {
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 28px 5.5vw 18px 5.5vw;
+      }
+
+      .desktop-timeline-stage {
+        width: 100%;
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+      }
+
+      .mobile-footer-bar {
+        display: none !important;
+      }
+    }
+
+    .desktop-timeline-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      /* Stretches SVG gracefully across full width/height without letterboxing */
+      object-fit: fill; 
+    }
+
+    .main-line {
+      stroke: var(--equip-gold);
+      stroke-width: 3.5;
+      fill: none;
+      stroke-linecap: round;
+    }
+
+    .stem-line {
+      stroke: var(--equip-gold);
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+    }
+
+    .node-dot {
+      fill: var(--equip-gold);
+      stroke: var(--equip-gold-light);
+      stroke-width: 2;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0);
+    }
+
+    .node-pulse {
+      fill: none;
+      stroke: var(--equip-gold-light);
+      stroke-width: 2;
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      transform: scale(0.5);
+    }
+
+    .year-label {
+      fill: var(--equip-gold-light);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 46px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      opacity: 0;
+    }
+
+    .desc-text {
+      fill: var(--equip-text);
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+      opacity: 0;
+    }
+
+    /* =========================================================
+       MOBILE & PORTRAIT TABLET VIEW (<= 900px): VERTICAL TIMELINE
+       ========================================================= */
+    @media (max-width: 900px) {
+      .equip-timeline-section {
+        padding: 48px 20px;
+        height: auto;
+      }
+      .equip-top-bar {
+        justify-content: flex-start;
+        align-items: flex-start;
+        margin-bottom: 28px;
+        text-align: left;
+      }
+      .equip-timeline-title {
+        text-align: left;
+      }
+
+      .equip-timeline-title::before {
+        margin: 0 0 14px;
+      }
+      .equip-top-bar .replay-btn {
+        display: none;
+      }
+      .desktop-timeline-stage {
+        display: none;
+      }
+      .mobile-timeline-stage {
+        display: block !important;
+      }
+      .mobile-footer-bar {
+        display: flex !important;
+        justify-content: center;
+        margin-top: 28px;
+      }
+    }
+
+    .mobile-timeline-stage {
+      display: none;
+      position: relative;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 8px 0 12px 0;
+    }
+
+    .mobile-spine-track {
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+      left: 20px;
+      width: 3px;
+      background: rgba(168, 147, 90, 0.22);
+      border-radius: 0;
+    }
+
+    .mobile-spine-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: var(--equip-gold);
+      border-radius: 0;
+      transition: height 0.25s linear;
+    }
+
+    .mobile-milestone-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .mobile-milestone-item {
+      position: relative;
+      padding-left: 56px;
+      opacity: 0.2;
+      transform: translateY(14px);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-milestone-item.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-node {
+      position: absolute;
+      left: 11px;
+      top: 6px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background-color: var(--equip-navy);
+      border: 2px solid var(--equip-gold);
+      z-index: 2;
+      transform: scale(0.75);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.3s ease,
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+    }
+
+    .mobile-milestone-item.is-revealed .mobile-node {
+      transform: scale(1);
+      background-color: var(--equip-gold);
+      border-color: var(--equip-gold-light);
+      box-shadow: none;
+    }
+
+    .mobile-branch {
+      position: absolute;
+      left: 32px;
+      top: 15px;
+      width: 16px;
+      height: 2px;
+      background-color: var(--equip-gold);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.35s ease 0.1s;
+    }
+
+    .mobile-milestone-item.is-revealed .mobile-branch {
+      transform: scaleX(1);
+    }
+
+    .mobile-card {
+      background: rgba(8, 24, 39, 0.58);
+      border: 1px solid rgba(168, 147, 90, 0.28);
+      border-left: 3px solid var(--equip-gold);
+      border-radius: 2px;
+      padding: 17px 20px;
+    }
+
+    .mobile-year {
+      display: inline-block;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 25px;
+      font-weight: 400;
+      color: var(--equip-gold-light);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .mobile-desc {
+      min-width: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--equip-text-muted);
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+
+    .mobile-card {
+      width: 100%;
+      min-width: 0;
+    }
+
+    @media (min-width: 600px) and (max-width: 900px) {
+      .mobile-timeline-stage { max-width: 680px; }
+      .mobile-spine-track { left: 28px; }
+      .mobile-node { left: 19px; }
+      .mobile-branch { left: 40px; width: 22px; }
+      .mobile-milestone-item { padding-left: 72px; }
+      .mobile-year { font-size: 22px; }
+      .mobile-desc { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="equip-timeline-section" id="equip-evolution">
+    <div class="equip-timeline-container">
+
+      <!-- Top Bar: Left-aligned title & Right-aligned Replay button (Desktop) -->
+      <div class="equip-top-bar">
+        <h2 class="equip-timeline-title">Equip through the years</h2>
+        <button type="button" class="replay-btn" id="btn-replay-desktop">Replay</button>
+      </div>
+
+      <!-- Desktop SVG Timeline (Maximized) -->
+      <div class="desktop-timeline-stage" id="desktop-stage">
+        <svg id="timeline-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none" role="img" aria-label="Equip Group Growth Timeline from 2015 to 2025">
+          <line id="main-axis" class="main-line" x1="122" y1="510" x2="1795" y2="510" />
+          <g id="milestones-layer"></g>
+        </svg>
+      </div>
+
+      <!-- Mobile & Portrait Tablet Timeline -->
+      <div class="mobile-timeline-stage" id="mobile-stage">
+        <div class="mobile-spine-track">
+          <div class="mobile-spine-fill" id="mobile-spine-fill"></div>
+        </div>
+        <ul class="mobile-milestone-list" id="mobile-milestone-list"></ul>
+      </div>
+
+      <!-- Mobile Replay Footer Bar -->
+      <div class="mobile-footer-bar">
+        <button type="button" class="replay-btn" id="btn-replay-mobile">Replay</button>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const TOTAL_DURATION = 32000;
+    const LINE_START_X = 122;
+    const LINE_END_X = 1795;
+    const AXIS_Y = 510;
+    const LINE_DRAW_START = 400;
+    const LINE_DRAW_END = 29000;
+
+    const milestones = [
+      { year: "2015", x: 183, direction: "up", stemLength: 325, lines: ["First client", "trained in STATA"] },
+      { year: "2016", x: 282, direction: "down", stemLength: 345, lines: ["We added writing", "and translation"] },
+      { year: "2019", x: 547, direction: "up", stemLength: 325, lines: ["Official launch of", "Equip with 1 staff", "and 5 projects"] },
+      { year: "2020", x: 720, direction: "down", stemLength: 345, lines: ["Staff grew to 3, set up", "4 departments (RPM,", "DSS, WTS and BDS)"] },
+      { year: "2021", x: 946, direction: "up", stemLength: 325, lines: ["Launched auditing", "of accounts"] },
+      { year: "2022", x: 1125, direction: "down", stemLength: 345, lines: ["We helped SMEs to", "get over two Billion", "Kwacha investment"] },
+      { year: "2024", x: 1411, direction: "up", stemLength: 325, lines: ["Staff grew to 10,", "we now have worked on", "over 70 projects in", "Malawi and other countries"] },
+      { year: "2025", x: 1599, direction: "down", stemLength: 345, lines: ["Staff grew to 14,", "introduced 2 new", "departments:", "Data Division &", "Clickbait Marketing"] }
+    ];
+
+    /* Desktop Setup */
+    const svgNS = "http://www.w3.org/2000/svg";
+    const mainAxis = document.getElementById("main-axis");
+    const milestonesLayer = document.getElementById("milestones-layer");
+    const axisLength = LINE_END_X - LINE_START_X;
+    mainAxis.style.strokeDasharray = axisLength;
+    mainAxis.style.strokeDashoffset = axisLength;
+
+    const desktopItems = milestones.map((m) => {
+      const isUp = m.direction === "up";
+      const stemEndY = isUp ? AXIS_Y - m.stemLength : AXIS_Y + m.stemLength;
+      const progressRatio = (m.x - LINE_START_X) / axisLength;
+      const triggerTime = LINE_DRAW_START + progressRatio * (LINE_DRAW_END - LINE_DRAW_START);
+
+      const group = document.createElementNS(svgNS, "g");
+      const stem = document.createElementNS(svgNS, "line");
+      stem.setAttribute("class", "stem-line");
+      stem.setAttribute("x1", m.x); stem.setAttribute("y1", AXIS_Y);
+      stem.setAttribute("x2", m.x); stem.setAttribute("y2", stemEndY);
+      stem.style.strokeDasharray = m.stemLength;
+      stem.style.strokeDashoffset = m.stemLength;
+
+      const pulse = document.createElementNS(svgNS, "circle");
+      pulse.setAttribute("class", "node-pulse");
+      pulse.setAttribute("cx", m.x); pulse.setAttribute("cy", AXIS_Y); pulse.setAttribute("r", 15);
+
+      const dot = document.createElementNS(svgNS, "circle");
+      dot.setAttribute("class", "node-dot");
+      dot.setAttribute("cx", m.x); dot.setAttribute("cy", AXIS_Y); dot.setAttribute("r", 15);
+
+      const yearX = m.x - 30;
+      const yearY = isUp ? AXIS_Y - 135 : AXIS_Y + 265;
+      const yearText = document.createElementNS(svgNS, "text");
+      yearText.setAttribute("class", "year-label");
+      yearText.setAttribute("x", yearX); yearText.setAttribute("y", yearY);
+      yearText.setAttribute("transform", `rotate(-90, ${yearX}, ${yearY})`);
+      yearText.textContent = m.year;
+
+      const descX = m.x + 24;
+      const descStartY = isUp ? AXIS_Y - m.stemLength + 34 : AXIS_Y + m.stemLength - (m.lines.length - 1) * 31 - 12;
+      const descText = document.createElementNS(svgNS, "text");
+      descText.setAttribute("class", "desc-text");
+      descText.setAttribute("x", descX); descText.setAttribute("y", descStartY);
+      if (m.year === "2025") descText.setAttribute("font-size", "22");
+
+      m.lines.forEach((lineStr, idx) => {
+        const tspan = document.createElementNS(svgNS, "tspan");
+        tspan.setAttribute("x", descX);
+        tspan.setAttribute("dy", idx === 0 ? "0" : "31");
+        tspan.textContent = lineStr;
+        descText.appendChild(tspan);
+      });
+
+      group.appendChild(stem); group.appendChild(pulse); group.appendChild(dot);
+      group.appendChild(yearText); group.appendChild(descText);
+      milestonesLayer.appendChild(group);
+
+      return { ...m, triggerTime, stem, pulse, dot, yearText, descText, yearX, yearY };
+    });
+
+    /* Mobile Setup */
+    const mobileList = document.getElementById("mobile-milestone-list");
+    const mobileSpineFill = document.getElementById("mobile-spine-fill");
+
+    const mobileItems = milestones.map((m, index) => {
+      const li = document.createElement("li");
+      li.className = "mobile-milestone-item";
+      li.innerHTML = `
+        <span class="mobile-node"></span>
+        <span class="mobile-branch"></span>
+        <div class="mobile-card">
+          <span class="mobile-year">${m.year}</span>
+          <p class="mobile-desc">${m.lines.join(" ")}</p>
+        </div>
+      `;
+      mobileList.appendChild(li);
+      const triggerTime = LINE_DRAW_START + (index / (milestones.length - 1)) * (LINE_DRAW_END - LINE_DRAW_START);
+      return { el: li, triggerTime };
+    });
+
+    /* Animation Engine & Silky Lerped Auto-Scroll */
+    const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+    const easeOutBack = (t) => {
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    };
+
+    let elapsed = 0;
+    let lastTimestamp = null;
+    let isPlaying = false;
+    let hasTriggeredOnScroll = false;
+    let targetScrollY = window.pageYOffset;
+    let isUserScrolling = false;
+
+    window.addEventListener('touchstart', () => { isUserScrolling = true; }, { passive: true });
+    window.addEventListener('wheel', () => { isUserScrolling = true; }, { passive: true });
+
+    function renderFrame(ms) {
+      const progress = clamp((ms - LINE_DRAW_START) / (LINE_DRAW_END - LINE_DRAW_START), 0, 1);
+
+      // 1. Desktop Render
+      mainAxis.style.strokeDashoffset = axisLength * (1 - progress);
+      desktopItems.forEach((item) => {
+        const localTime = ms - item.triggerTime;
+        if (localTime <= 0) {
+          item.dot.style.transform = "scale(0)";
+          item.pulse.style.opacity = 0;
+          item.stem.style.strokeDashoffset = item.stemLength;
+          item.yearText.style.opacity = 0;
+          item.descText.style.opacity = 0;
+          return;
+        }
+
+        const dotP = clamp(localTime / 450, 0, 1);
+        item.dot.style.transform = `scale(${easeOutBack(dotP)})`;
+
+        const pulseP = clamp(localTime / 900, 0, 1);
+        item.pulse.style.transform = `scale(${0.8 + pulseP * 1.4})`;
+        item.pulse.style.opacity = (1 - pulseP) * 0.75;
+
+        const stemP = easeOutCubic(clamp((localTime - 180) / 800, 0, 1));
+        item.stem.style.strokeDashoffset = item.stemLength * (1 - stemP);
+
+        const yearP = easeOutCubic(clamp((localTime - 450) / 700, 0, 1));
+        const slideOffset = (1 - yearP) * (item.direction === "up" ? 24 : -24);
+        item.yearText.style.opacity = yearP;
+        item.yearText.setAttribute("transform", `translate(0, ${slideOffset}) rotate(-90, ${item.yearX}, ${item.yearY})`);
+
+        const descP = easeOutCubic(clamp((localTime - 700) / 800, 0, 1));
+        const descSlideX = (1 - descP) * 18;
+        item.descText.style.opacity = descP;
+        item.descText.setAttribute("transform", `translate(${descSlideX}, 0)`);
+      });
+
+      // 2. Mobile Render & Find Active Card for Lerp Scroll
+      mobileSpineFill.style.height = `${progress * 100}%`;
+      
+      let activeItemEl = null;
+      mobileItems.forEach((item) => {
+        if (ms >= item.triggerTime) {
+          item.el.classList.add("is-revealed");
+          activeItemEl = item.el;
+        } else {
+          item.el.classList.remove("is-revealed");
+        }
+      });
+
+      if (window.innerWidth <= 900 && isPlaying && activeItemEl && !isUserScrolling) {
+        const rect = activeItemEl.getBoundingClientRect();
+        const absoluteItemTop = rect.top + window.pageYOffset;
+        targetScrollY = absoluteItemTop - (window.innerHeight / 2) + (rect.height / 2);
+      }
+    }
+
+    function tick(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const delta = timestamp - lastTimestamp;
+      lastTimestamp = timestamp;
+
+      if (isPlaying) {
+        elapsed = Math.min(elapsed + delta, TOTAL_DURATION);
+        renderFrame(elapsed);
+        if (elapsed >= TOTAL_DURATION) isPlaying = false;
+      }
+
+      if (window.innerWidth <= 900 && isPlaying && !isUserScrolling) {
+        const currentScrollY = window.pageYOffset;
+        const diff = targetScrollY - currentScrollY;
+        if (Math.abs(diff) > 0.5) {
+          window.scrollTo(0, currentScrollY + diff * 0.08);
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function startOrReplay() {
+      elapsed = 0;
+      lastTimestamp = null;
+      isUserScrolling = false;
+      isPlaying = true;
+      renderFrame(0);
+    }
+
+    const sectionEl = document.getElementById("equip-evolution");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !hasTriggeredOnScroll) {
+          hasTriggeredOnScroll = true;
+          startOrReplay();
+        }
+      });
+    }, { threshold: 0.25 });
+    observer.observe(sectionEl);
+
+    document.getElementById("btn-replay-desktop").addEventListener("click", () => {
+      isUserScrolling = false;
+      startOrReplay();
+    });
+    document.getElementById("btn-replay-mobile").addEventListener("click", () => {
+      isUserScrolling = false;
+      startOrReplay();
+    });
+
+    renderFrame(0);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
