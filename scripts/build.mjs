@@ -193,7 +193,7 @@ ${ogImageAlt ? `<meta property="og:image:alt" content="${esc(ogImageAlt)}">\n` :
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${absAsset(ogRel)}">
 <link rel="stylesheet" href="${root}css/style.css">
-<link rel="icon" type="image/avif" href="${root}assets/logos/favicon.avif">
+<link rel="icon" type="image/png" href="${root}assets/logos/favicon.png">
 <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
 ${jsonLd.map(o => `<script type="application/ld+json">\n${ldJson(o)}\n</script>`).join('\n')}
 ${extraHead}
