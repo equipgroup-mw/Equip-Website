@@ -1,5 +1,5 @@
 <!-- partials/equip-timeline.html
-     Markup for the Company Milestones timeline.
+     Markup + scoped styles for the Company Milestones timeline (8 milestones, 2015-2026).
      IDs/classes are namespaced with "eqt-" and must match js/equip-timeline.js.
      The animation logic lives in js/equip-timeline.js — do NOT add an inline <script> here. -->
 <section class="eqt-section" id="equip-evolution" aria-label="Equip company milestones">
@@ -7,6 +7,7 @@
   <!-- Icon library (referenced by desktop SVG + mobile cards via #eqt-i-*) -->
   <svg class="eqt-sprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
+      <!-- 2015 · Presenter + chart -->
       <symbol id="eqt-i-train" viewBox="0 0 64 64">
         <circle cx="13" cy="14" r="6.5" fill="currentColor"/>
         <path d="M4 58V34q0-8 8-8h3q8 0 8 8v24h-6V44h-7v14z" fill="currentColor"/>
@@ -17,22 +18,12 @@
         <rect x="54" y="17" width="4" height="16" fill="currentColor"/>
         <path d="M43 36l-3 22M53 36l3 22" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/>
       </symbol>
-      <symbol id="eqt-i-write" viewBox="0 0 64 64">
-        <path d="M5 20q13-5 25 3v33q-12-8-25-3z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
-        <path d="M30 23q8-5 16-3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M30 56q9-6 16-4v-16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M10 29q7-2 14 1M10 37q7-2 14 1M10 45q7-2 14 1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-        <g transform="rotate(40 48 24)"><rect x="44" y="2" width="8" height="30" rx="1.5" fill="currentColor"/><path d="M44 33h8l-4 9z" fill="currentColor"/></g>
+      <!-- 2019 · Rocket (in-flight) -->
+      <symbol id="eqt-i-rocket" viewBox="0 0 512 512">
+        <path fill="currentColor" d="M477.64 38.26a4.75 4.75 0 0 0-3.55-3.66c-58.57-14.32-193.9 36.71-267.22 110a317 317 0 0 0-35.63 42.1c-22.61-2-45.22-.33-64.49 8.07C52.38 218.7 36.55 281.14 32.14 308a9.64 9.64 0 0 0 10.55 11.2l87.31-9.63a194 194 0 0 0 1.19 19.7a19.53 19.53 0 0 0 5.7 12L170.7 375a19.6 19.6 0 0 0 12 5.7a194 194 0 0 0 19.59 1.19l-9.58 87.2a9.65 9.65 0 0 0 11.2 10.55c26.81-4.3 89.36-20.13 113.15-74.5c8.4-19.27 10.12-41.77 8.18-64.27a317.7 317.7 0 0 0 42.21-35.64C441 232.05 491.74 99.74 477.64 38.26M294.07 217.93a48 48 0 1 1 67.86 0a47.95 47.95 0 0 1-67.86 0" />
+        <path fill="currentColor" d="M168.4 399.43c-5.48 5.49-14.27 7.63-24.85 9.46c-23.77 4.05-44.76-16.49-40.49-40.52c1.63-9.11 6.45-21.88 9.45-24.88a4.37 4.37 0 0 0-3.65-7.45a60 60 0 0 0-35.13 17.12C50.22 376.69 48 464 48 464s87.36-2.22 110.87-25.75A59.7 59.7 0 0 0 176 403.09c.37-4.18-4.72-6.67-7.6-3.66" />
       </symbol>
-      <symbol id="eqt-i-rocket" viewBox="0 0 64 64">
-        <g transform="rotate(42 32 32)">
-          <path d="M32 2c11 9 14 23 10 40H22c-4-17-1-31 10-40z" fill="currentColor"/>
-          <circle cx="32" cy="21" r="5" fill="var(--eqt-node-fill)"/>
-          <path d="M23.5 31L15 43l9-1.5zM40.5 31L49 43l-9-1.5z" fill="currentColor"/>
-          <path d="M27 45h10l-5 15z" fill="currentColor"/>
-        </g>
-        <circle cx="9" cy="50" r="2.4" fill="currentColor"/><circle cx="14" cy="57" r="1.9" fill="currentColor"/>
-      </symbol>
+      <!-- 2020 · Team -->
       <symbol id="eqt-i-team" viewBox="0 0 64 64">
         <circle cx="32" cy="20" r="9" fill="currentColor"/>
         <path d="M14 54q0-20 18-20t18 20z" fill="currentColor"/>
@@ -41,6 +32,7 @@
         <circle cx="52" cy="29" r="6.5" fill="currentColor"/>
         <path d="M64 54q0-14-11-14-3 0-6 2 5 5 5 12z" fill="currentColor"/>
       </symbol>
+      <!-- 2021 · Audit -->
       <symbol id="eqt-i-audit" viewBox="0 0 64 64">
         <path d="M12 6h24l12 12v13M12 6v48h17" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
         <path d="M36 6v12h12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
@@ -49,12 +41,11 @@
         <path d="M50 51l9 9" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
         <path d="M37 43l4 4 7-8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
       </symbol>
-      <symbol id="eqt-i-deal" viewBox="0 0 64 64">
-        <path d="M0 20l12-5 10 25-12 5z" fill="currentColor"/>
-        <path d="M64 20l-12-5-10 25 12 5z" fill="currentColor"/>
-        <path d="M17 20l12-4c3-1 6-.5 8.5 1.5l5.5 4.5 8 2.5v9l-9 9-7 7c-2 2-5 2-7 0l-3-3c-2 1-4.5.5-6-1.5L14 39z" fill="currentColor"/>
-        <path d="M29 22c3 4 8 5 13 2M44 37l-8 8M38 32l-7 8M32 27l-6 7" fill="none" stroke="var(--eqt-node-fill)" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- 2022 · Handshake -->
+      <symbol id="eqt-i-deal" viewBox="0 0 640 512">
+        <path fill="currentColor" d="M434.7 64h-85.9c-8 0-15.7 3-21.6 8.4l-98.3 90c-.1.1-.2.3-.3.4c-16.6 15.6-16.3 40.5-2.1 56c12.7 13.9 39.4 17.6 56.1 2.7c.1-.1.3-.1.4-.2l79.9-73.2c6.5-5.9 16.7-5.5 22.6 1c6 6.5 5.5 16.6-1 22.6l-26.1 23.9L504 313.8c2.9 2.4 5.5 5 7.9 7.7V128l-54.6-54.6c-5.9-6-14.1-9.4-22.6-9.4M544 128.2v223.9c0 17.7 14.3 32 32 32h64V128.2zm48 223.9c-8.8 0-16-7.2-16-16s7.2-16 16-16s16 7.2 16 16s-7.2 16-16 16M0 384h64c17.7 0 32-14.3 32-32V128.2H0zm48-63.9c8.8 0 16 7.2 16 16s-7.2 16-16 16s-16-7.2-16-16c0-8.9 7.2-16 16-16m435.9 18.6L334.6 217.5l-30 27.5c-29.7 27.1-75.2 24.5-101.7-4.4c-26.9-29.4-24.8-74.9 4.4-101.7L289.1 64h-83.8c-8.5 0-16.6 3.4-22.6 9.4L128 128v223.9h18.3l90.5 81.9c27.4 22.3 67.7 18.1 90-9.3l.2-.2l17.9 15.5c15.9 13 39.4 10.5 52.3-5.4l31.4-38.6l5.4 4.4c13.7 11.1 33.9 9.1 45-4.7l9.5-11.7c11.2-13.8 9.1-33.9-4.6-45.1" />
       </symbol>
+      <!-- 2024 · Globe + arrow -->
       <symbol id="eqt-i-globe" viewBox="0 0 64 64">
         <circle cx="29" cy="30" r="21" fill="none" stroke="currentColor" stroke-width="3.2"/>
         <ellipse cx="29" cy="30" rx="9.5" ry="21" fill="none" stroke="currentColor" stroke-width="3"/>
@@ -62,6 +53,7 @@
         <path d="M12 56q30 9 45-22" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
         <path d="M49 33l11-12 3 17z" fill="currentColor"/>
       </symbol>
+      <!-- 2025 · Org chart -->
       <symbol id="eqt-i-org" viewBox="0 0 64 64">
         <circle cx="32" cy="9" r="5.2" fill="currentColor"/>
         <path d="M22 26q0-9 10-9t10 9z" fill="currentColor"/>
@@ -70,44 +62,48 @@
         <circle cx="32" cy="46" r="4.6" fill="currentColor"/><path d="M24 61q0-9 8-9t8 9z" fill="currentColor"/>
         <circle cx="54" cy="46" r="4.6" fill="currentColor"/><path d="M46 61q0-9 8-9t8 9z" fill="currentColor"/>
       </symbol>
+      <!-- 2026 · Growth (chart + vertical bars) -->
+      <symbol id="eqt-i-growth" viewBox="0 0 48 48">
+        <path fill="currentColor" fill-rule="evenodd" d="M34.376 2.155a33.2 33.2 0 0 1 7.795-.63a2.4 2.4 0 0 1 2.305 2.305c.06 1.416.067 4.399-.63 7.795c-.41 2.003-2.819 2.546-4.147 1.217l-1.917-1.916a116 116 0 0 0-2.213 2.055c-1.891 1.801-4.263 4.182-6.264 6.559c-1.702 2.022-4.967 2.008-6.565-.23a94 94 0 0 0-3.148-4.17c-2.234 1.529-6.872 5.048-12.086 11.01q-.486.555-.976 1.138a2 2 0 0 1-3.06-2.577q.516-.61 1.024-1.193c5.59-6.392 10.587-10.152 12.993-11.784c1.683-1.141 3.891-.748 5.126.78a97 97 0 0 1 3.381 4.471a.1.1 0 0 0 .026.023a.2.2 0 0 0 .073.016a.19.19 0 0 0 .152-.06c2.136-2.537 4.626-5.032 6.564-6.879c.833-.793 1.57-1.473 2.141-1.99l-1.79-1.794c-1.329-1.328-.786-3.736 1.217-4.147m-.612 40.57c-.132-1.81-.264-5.039-.264-10.725s.132-8.914.264-10.726c.146-2.01 1.614-3.578 3.702-3.706c.664-.04 1.497-.068 2.534-.068s1.87.028 2.534.068c2.088.128 3.556 1.696 3.702 3.706c.132 1.812.264 5.04.264 10.726s-.132 8.914-.264 10.726c-.146 2.01-1.614 3.578-3.702 3.706c-.664.04-1.497.068-2.534.068s-1.87-.028-2.534-.068c-2.088-.128-3.556-1.696-3.702-3.706M1.67 43.27c-.097-.944-.17-2.304-.17-4.27s.073-3.326.169-4.27c.201-1.99 1.798-3.131 3.547-3.19A84 84 0 0 1 8 31.5c1.187 0 2.097.017 2.784.04c1.749.059 3.346 1.2 3.547 3.19c.096.944.169 2.304.169 4.27s-.073 3.326-.168 4.27c-.202 1.99-1.8 3.131-3.548 3.19c-.687.023-1.597.04-2.784.04s-2.097-.017-2.784-.04c-1.749-.059-3.346-1.2-3.547-3.19M17.5 36c0 3.411.099 5.564.213 6.917c.172 2.048 1.74 3.447 3.72 3.534c.664.029 1.506.049 2.567.049s1.903-.02 2.567-.05c1.98-.086 3.548-1.485 3.72-3.533c.114-1.353.213-3.506.213-6.917s-.099-5.564-.212-6.917c-.173-2.048-1.74-3.447-3.721-3.534c-.664-.029-1.506-.049-2.567-.049s-1.903.02-2.566.05c-1.981.086-3.55 1.485-3.722 3.533C17.6 30.436 17.5 32.589 17.5 36" clip-rule="evenodd" />
+      </symbol>
     </defs>
   </svg>
 
   <button type="button" class="eqt-replay eqt-replay-desktop" id="eqt-btn-replay-desktop">Replay</button>
 
-  <!-- ================= DESKTOP SCENE ================= -->
+  <!-- ================= DESKTOP SCENE (1920 x 1080 design space) ================= -->
   <div class="eqt-desktop">
-    <svg id="eqt-scene" viewBox="0 0 1456 819" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated timeline of Equip's company milestones from 2015 to 2025">
+    <svg id="eqt-scene" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animated timeline of Equip's company milestones from 2015 to 2026">
       <defs>
-        <linearGradient id="eqt-ribbonGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1456" y2="0">
-          <stop offset="0"    stop-color="#a8935a" stop-opacity="0.55"/>
-          <stop offset="0.14" stop-color="#a8935a"/>
-          <stop offset="0.55" stop-color="#a8935a"/>
-          <stop offset="0.9"  stop-color="#a8935a"/>
-          <stop offset="1"    stop-color="#a8935a" stop-opacity="0.45"/>
+        <linearGradient id="eqt-ribbonGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1920" y2="0">
+          <stop offset="0"    stop-color="#a8935a" stop-opacity="0.35"/>
+          <stop offset="0.14" stop-color="#a8935a" stop-opacity="0.9"/>
+          <stop offset="0.5"  stop-color="#a8935a"/>
+          <stop offset="0.88" stop-color="#a8935a" stop-opacity="0.9"/>
+          <stop offset="1"    stop-color="#a8935a" stop-opacity="0.4"/>
         </linearGradient>
         <radialGradient id="eqt-cometGrad">
-          <stop offset="0" stop-color="#fff3cf" stop-opacity="0.95"/>
+          <stop offset="0"    stop-color="#fff3cf" stop-opacity="0.95"/>
           <stop offset="0.35" stop-color="#e2bd69" stop-opacity="0.55"/>
-          <stop offset="1" stop-color="#a8935a" stop-opacity="0"/>
+          <stop offset="1"    stop-color="#a8935a" stop-opacity="0"/>
         </radialGradient>
       </defs>
 
       <!-- Title block -->
       <g id="eqt-title-block">
-        <g id="eqt-t1g"><text class="eqt-t-line" x="56" y="125" font-size="92" fill="#0f2347" textLength="462" lengthAdjust="spacingAndGlyphs">COMPANY</text></g>
-        <g id="eqt-t2g"><text class="eqt-t-line" x="56" y="213" font-size="92" fill="#a8935a" textLength="612" lengthAdjust="spacingAndGlyphs">MILESTONES</text></g>
-        <line id="eqt-t-rule" x1="56" y1="232" x2="577" y2="232" stroke="#a8935a" stroke-width="1.6"/>
-        <g id="eqt-t3g"><text class="eqt-t-tag" x="56" y="276" font-size="31" textLength="556" lengthAdjust="spacingAndGlyphs">Our Journey. Our Growth. Our Future.</text></g>
+        <g id="eqt-t1g"><text class="eqt-t-line" x="64" y="155" font-size="124" fill="#0d2136" textLength="676" lengthAdjust="spacingAndGlyphs">COMPANY</text></g>
+        <g id="eqt-t2g"><text class="eqt-t-line" x="64" y="265" font-size="124" fill="#a8935a" textLength="861" lengthAdjust="spacingAndGlyphs">MILESTONES</text></g>
+        <line id="eqt-t-rule" x1="75" y1="297" x2="807" y2="297" stroke="#a8935a" stroke-width="2"/>
+        <g id="eqt-t3g"><text class="eqt-t-tag" x="64" y="357" font-size="48" textLength="910" lengthAdjust="spacingAndGlyphs">Our Journey. Our Growth. Our Future.</text></g>
         <g id="eqt-t4g">
-          <text class="eqt-t-sub" x="56" y="315" font-size="22">Key moments that shaped our company</text>
-          <text class="eqt-t-sub" x="56" y="342" font-size="22">and continue to drive us forward.</text>
+          <text class="eqt-t-sub" x="74" y="413" font-size="31">Key moments that shaped our company</text>
+          <text class="eqt-t-sub" x="74" y="449" font-size="31">and continue to drive us forward.</text>
         </g>
       </g>
 
-      <path id="eqt-ribbon-track" fill="none" stroke="#a8935a" stroke-opacity="0.10" stroke-width="22" stroke-linecap="round"/>
-      <path id="eqt-ribbon" fill="none" stroke="url(#eqt-ribbonGrad)" stroke-width="22" stroke-linecap="round" pathLength="1000"/>
-      <circle id="eqt-comet" r="34" fill="url(#eqt-cometGrad)" opacity="0"/>
+      <path id="eqt-ribbon-track" fill="none" stroke="#a8935a" stroke-opacity="0.10" stroke-width="32" stroke-linecap="round"/>
+      <path id="eqt-ribbon" fill="none" stroke="url(#eqt-ribbonGrad)" stroke-width="32" stroke-linecap="round" pathLength="1000"/>
+      <circle id="eqt-comet" r="46" fill="url(#eqt-cometGrad)" opacity="0"/>
 
       <g id="eqt-milestones-layer"></g>
     </svg>
@@ -133,7 +129,7 @@
   /* ============================================================
      Scoped styles for the timeline partial.
      Everything is namespaced .eqt-* so it never leaks into the
-     rest of about.html. Values mirror the original design.
+     rest of about.html.
      ============================================================ */
   .eqt-section {
     --eqt-bg: #e6e1da;
@@ -145,7 +141,6 @@
     --eqt-gold-soft: #d6bd86;
     --eqt-serif: Georgia, 'Times New Roman', serif;
     --eqt-sans: 'Libre Franklin', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --eqt-offset: 0px;
 
     position: relative;
     width: 100%;
@@ -153,26 +148,34 @@
     color: var(--eqt-text);
     overflow: hidden;
     font-family: var(--eqt-sans);
-    box-sizing: border-box;               /* ensures the section's padding is included in its fixed height */
+    box-sizing: border-box;
   }
   .eqt-section * { box-sizing: border-box; }
 
-  /* ---------------- Replay button ---------------- */
+  /* ---------------- Replay button (matches .pc-cta) ---------------- */
   .eqt-replay {
-    background: transparent;
-    color: var(--eqt-gold-deep);
-    border: 1px solid rgba(164, 123, 51, 0.55);
-    padding: 6px 16px;
-    border-radius: 999px;
-    font: 600 11px/1 var(--eqt-sans);
-    letter-spacing: 0.08em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    width: auto;
+    min-height: 44px;
+    padding: .4rem .75rem;
+    font: 700 .78rem/1.2 var(--eqt-sans);
+    letter-spacing: normal;
     text-transform: uppercase;
-    cursor: pointer;
-    transition: background .2s ease, color .2s ease;
     white-space: nowrap;
+    text-decoration: none;
+    color: var(--eqt-navy);
+    background: transparent;
+    border: 1px solid var(--eqt-navy);
+    border-radius: 0;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
   }
-  .eqt-replay:hover { background: var(--eqt-gold-deep); color: #fff; }
-  .eqt-replay:focus-visible { outline: 2px solid var(--eqt-gold-deep); outline-offset: 3px; }
+  .eqt-replay:hover { background: var(--eqt-navy); color: #fff; border-color: var(--eqt-navy); }
+  .eqt-replay:focus-visible { outline: 2px solid var(--eqt-gold); outline-offset: 2px; }
+  .eqt-replay:disabled { background: var(--eqt-gold-soft); border-color: var(--eqt-gold-soft); color: var(--eqt-text); cursor: not-allowed; opacity: .75; }
 
   /* ---------------- Desktop ---------------- */
   .eqt-desktop { display: block; }
@@ -182,10 +185,9 @@
   .eqt-mobile-head, .eqt-mobile-stage { display: none; }
 
   @media (min-width: 901px) and (min-aspect-ratio: 1/1) {
-    /* Exactly one full screen tall (same rule as the standalone version).
-       The SVG's viewBox is the 1456x819 design space the JS draws in, so with "meet"
-       it scales up to fill this box. Do NOT subtract the header height here: that is
-       what made the scene shrink and left empty beige below and at the sides. */
+    /* Exactly one full screen tall. The SVG's viewBox is the 1920x1080 design space
+       the JS draws in, so with "meet" it scales to fill this box. Do NOT subtract
+       the header height here: that made the scene shrink and left empty beige. */
     .eqt-section {
       height: 100vh;
       height: 100dvh;
@@ -202,9 +204,9 @@
   .eqt-desc   { font-family: var(--eqt-sans); font-weight: 400; fill: var(--eqt-text); }
   .eqt-icon   { color: var(--eqt-navy); }
 
-  .eqt-node-ring { filter: drop-shadow(0 5px 9px rgba(90, 65, 20, 0.20)); }
+  .eqt-node-ring  { filter: drop-shadow(0 6px 11px rgba(90, 65, 20, 0.20)); }
   .eqt-node-hover { transform-box: fill-box; transform-origin: center; transition: transform .35s cubic-bezier(.34,1.56,.64,1); cursor: default; }
-  .eqt-node:hover .eqt-node-hover { transform: scale(1.08); }
+  .eqt-node:hover .eqt-node-hover { transform: scale(1.07); }
 
   /* ---------------- Mobile / portrait ---------------- */
   @media (max-width: 900px), (max-aspect-ratio: 1/1) {
@@ -222,7 +224,7 @@
   .eqt-mobile-head .eqt-replay { margin-top: 4px; }
 
   .eqt-mobile-stage { position: relative; max-width: 640px; margin: 0 auto; padding: 8px 0 12px; }
-  .eqt-m-track { position: absolute; top: 28px; bottom: 28px; left: 27px; width: 4px; background: rgba(176, 138, 69, 0.22); border-radius: 4px; }
+  .eqt-m-track { position: absolute; top: 28px; bottom: 28px; left: 27px; width: 4px; background: rgba(168, 147, 90, 0.25); border-radius: 4px; }
   .eqt-m-fill { position: absolute; inset: 0 0 auto 0; height: 0%; background: linear-gradient(180deg, var(--eqt-gold-soft), var(--eqt-gold)); border-radius: 4px; transition: height .25s linear; }
   .eqt-m-list { list-style: none; display: flex; flex-direction: column; gap: 26px; padding: 0; margin: 0; }
   .eqt-m-item {
@@ -237,10 +239,11 @@
     transition: transform .45s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease;
   }
   .eqt-m-node svg { width: 32px; height: 32px; }
-  .eqt-m-item.eqt-revealed .eqt-m-node { transform: scale(1); box-shadow: 0 0 0 6px rgba(176,138,69,.16), 0 6px 12px rgba(90,65,20,.15); }
-  .eqt-m-card { background: rgba(255,255,255,.38); border: 1px solid rgba(176,138,69,.3); border-radius: 12px; padding: 14px 18px; }
+  .eqt-m-item.eqt-revealed .eqt-m-node { transform: scale(1); box-shadow: 0 0 0 6px rgba(168,147,90,.18), 0 6px 12px rgba(90,65,20,.15); }
+  .eqt-m-card { background: rgba(255,255,255,.38); border: 1px solid rgba(168,147,90,.35); border-radius: 12px; padding: 14px 18px; }
   .eqt-m-year { display: block; font: 700 22px/1.1 var(--eqt-serif); color: var(--eqt-gold-deep); margin-bottom: 4px; }
   .eqt-m-desc { font: 400 15px/1.55 var(--eqt-sans); color: var(--eqt-text); margin: 0; }
+  .eqt-m-desc + .eqt-m-desc { margin-top: 8px; }
 
   @media (prefers-reduced-motion: reduce) {
     .eqt-m-item, .eqt-m-node, .eqt-m-fill, .eqt-node-hover { transition: none; }
