@@ -67,7 +67,8 @@ const GENERATED_DIRS = [
   'updates/podcasts',
   'updates/webinars',
   'updates/opportunities',
-  'portal'
+  'portal',
+  'assets/share'
 ];
 
 const SERVICES = {
@@ -125,8 +126,15 @@ function checkId(kind, id, seen) {
    a format they understand and the file exists. */
 const unsupportedShareImages = new Set();
 const SHARE_FORMATS = ['jpg', 'jpeg', 'png', 'webp'];
-function ogImageFor(rel) {
+/* .avif images are converted to .jpg copies in assets/share/ at build time
+   (needs the optional "sharp" package; see prepareShareImages). */
+const shareMap = new Map();
+const cleanRel = (r) => String(r || '').replace(/^\/+/, '');
+
+function ogImageFor(rawRel) {
+  const rel = cleanRel(rawRel);
   if (!rel) return DEFAULT_OG_IMAGE;
+  if (shareMap.has(rel)) return shareMap.get(rel);
   if (!/\.(jpe?g|png|webp|gif)$/i.test(rel)) {
     /* e.g. photo.avif: look for photo.jpg / .png / .webp beside it. */
     const base = String(rel).replace(/\.[^./]+$/, '');
@@ -363,9 +371,9 @@ async function buildArticles() {
     const main = `
   <div id="articleContent">${detail}</div>
 
-  <section class="bg-navy" style="padding-block:4rem;">
+  <section style="padding-block:4rem; border-top:1px solid rgba(246,244,238,.12); background-image: url('${root}assets/images/discover.webp'); background-size: cover; background-position: center;">
     <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem;">
-      <h3 class="mt-0" style="max-width:26ch;">Explore more updates</h3>
+      <h3 class="mt-0" style="max-width:26ch; color:var(--gold);">Explore more updates</h3>
       <a href="${root}updates/" class="btn btn-gold">View all updates</a>
     </div>
   </section>
@@ -849,10 +857,54 @@ ${entries.map(e => `  <url>\n    <loc>${esc(e.loc)}</loc>${e.lastmod ? `\n    <l
 
 /* --------------------------------------------------------------------- main */
 
+/* Link previews (LinkedIn, Facebook, WhatsApp) can't show .avif. If "sharp" is
+   installed, every .avif named anywhere in data/*.json gets a 1200px .jpg copy
+   in assets/share/ (regenerated on each build, never committed) and pages use
+   that copy as their share image. A .jpg/.png/.webp already sitting next to
+   the .avif wins, so nothing is converted needlessly. */
+async function prepareShareImages() {
+  let sharp;
+  try { sharp = (await import('sharp')).default; } catch { return { converted: 0, available: false }; }
+  const found = new Set();
+  const walk = (v) => {
+    if (typeof v === 'string') { if (/\.avif$/i.test(v)) found.add(cleanRel(v)); }
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+  };
+  const dataDir = path.join(REPO, 'data');
+  for (const f of fs.existsSync(dataDir) ? fs.readdirSync(dataDir) : []) {
+    if (!f.endsWith('.json')) continue;
+    try { walk(JSON.parse(fs.readFileSync(path.join(dataDir, f), 'utf8'))); } catch { /* bad JSON is reported elsewhere */ }
+  }
+  let converted = 0;
+  for (const rel of found) {
+    const base = rel.replace(/\.[^./]+$/, '');
+    if (SHARE_FORMATS.some(ext => fileExists(`${base}.${ext}`))) continue;
+    if (!fileExists(rel)) continue;
+    const name = rel.replace(/^assets\/(images\/)?/, '').replace(/\.avif$/i, '')
+      .toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+    const out = `assets/share/${name}.jpg`;
+    try {
+      fs.mkdirSync(path.join(REPO, 'assets/share'), { recursive: true });
+      await sharp(path.join(REPO, rel))
+        .resize({ width: 1200, height: 1200, fit: 'inside', withoutEnlargement: true })
+        .flatten({ background: '#ffffff' })
+        .jpeg({ quality: 82, mozjpeg: true })
+        .toFile(path.join(REPO, out));
+      shareMap.set(rel, out);
+      converted++;
+    } catch (err) {
+      warn(`could not make a share image from ${rel}: ${err.message}`);
+    }
+  }
+  return { converted, available: true };
+}
+
 async function main() {
   const started = Date.now();
   for (const dir of GENERATED_DIRS) fs.rmSync(path.join(REPO, dir), { recursive: true, force: true });
 
+  const share = await prepareShareImages();
   const caseStudies = await buildCaseStudies();
   const articles = await buildArticles();
   const updates = buildUpdates();
@@ -862,6 +914,7 @@ async function main() {
   for (const dir of tmpDirs) fs.rmSync(dir, { recursive: true, force: true });
 
   console.log(`[build] ${SITE_URL}`);
+  console.log(share.available ? `[build] share images: ${share.converted} .avif converted to .jpg` : '[build] share images: "sharp" is not installed, so .avif images fall back to the default share image (run: npm install --save-dev sharp)');
   console.log(`[build] ${caseStudies} case studies, ${articles} articles, ${updates.podcasts} podcasts, ${updates.webinars} webinars, ${updates.opportunities} opportunities, ${portalItems} portal items`);
   console.log(`[build] ${written.length} files written, ${urls} URLs in sitemap.xml (${Date.now() - started} ms)`);
   if (unsupportedShareImages.size) {

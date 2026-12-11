@@ -5941,3 +5941,100 @@ body.pcm-open{ overflow:hidden; }
   padding-top:    clamp(3rem, 8vw, 16rem);
   padding-bottom: clamp(3rem, 8vw, 12rem);
 }
+
+/* ==========================================================================
+   CASE STUDY DETAIL PAGE — details strip + story sections
+   (Description / The Challenge / Our Approach / Results & Impact).
+   Scoped to #caseStudyContent so it cannot affect other pages.
+   ========================================================================== */
+#caseStudyContent .cs-details{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  margin: 0 0 2rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid rgba(13, 33, 54, .15);
+  border-bottom: 1px solid rgba(13, 33, 54, .15);
+}
+#caseStudyContent .cs-details-item{
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  min-width: 0;
+}
+#caseStudyContent .cs-details-label{
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gold-dark, #8a7742);
+}
+#caseStudyContent .cs-details-value{
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--navy);
+  overflow-wrap: anywhere;
+}
+
+#caseStudyContent .case-study-section{
+  margin: 0 0 2.25rem;
+}
+/* Same calm heading size as the article page body (site h2 runs very large). */
+#caseStudyContent .case-study-section h2{
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin: 0 0 .75rem;
+}
+#caseStudyContent .case-study-section .prose p{
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  margin: 0 0 1rem;
+}
+#caseStudyContent .case-study-section .prose p:last-child{ margin-bottom: 0; }
+#caseStudyContent .case-study-section .prose ul,
+#caseStudyContent .case-study-section .prose ol{
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+  line-height: 1.7;
+}
+#caseStudyContent .case-study-section .prose li{ margin-bottom: .4rem; }
+
+/* "More Projects" heading sits in the wider container: keep it calm too. */
+#caseStudyContent .article-column + div > h2{ font-size: 1.75rem; margin: 0 0 1rem; }
+
+@media (min-width: 700px){
+  #caseStudyContent .cs-details{ grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+
+/* ==========================================================================
+   HERO — long titles use more columns
+   The hero title is held to a narrow column (14ch) which suits short titles
+   but stacks long ones into a tall, narrow tower. js/main.js (and the case
+   study renderer) tag long titles with one of these classes, so the text
+   spreads across 2-3 columns of the hero grid instead. Short titles are
+   untouched. Desktop only: phones/tablets already run full width.
+   ========================================================================== */
+@media (min-width: 901px){
+  .hero h1.hero-title--long,
+  .hero h1.hero-title--xlong{ text-wrap: balance; }
+
+  .hero h1.hero-title--long{ max-width: 24ch; }
+  .hero h1.hero-title--xlong{ max-width: 34ch; font-size: clamp(2rem, 3.6vw, 3rem); }
+
+  .hero .hero-content:has(> h1.hero-title--long){ grid-column: 1 / span 9; }
+  .hero .hero-content:has(> h1.hero-title--xlong){ grid-column: 1 / span 11; }
+
+  .hero .hero-content:has(> h1.hero-title--long) .hero-lede{ max-width: 62ch; }
+  .hero .hero-content:has(> h1.hero-title--xlong) .hero-lede{ max-width: 76ch; }
+
+  /* Centred heroes (case studies) keep the wider title centred. */
+  .hero .hero-content[style*="text-align:center"] > h1.hero-title--long,
+  .hero .hero-content[style*="text-align:center"] > h1.hero-title--xlong{ margin-inline: auto; text-align: center; }
+  .hero .hero-content[style*="text-align:center"]:has(> h1.hero-title--long),
+  .hero .hero-content[style*="text-align:center"]:has(> h1.hero-title--xlong){ grid-column: 1 / -1; }
+}
+
+/* Centred heroes: the lede line (client • period • location) centres too. */
+.hero .hero-content[style*="text-align:center"] .hero-lede{ text-align: center; }

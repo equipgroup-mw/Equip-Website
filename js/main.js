@@ -437,7 +437,18 @@
     showToast(COMING_SOON_TEXT);
   });
 
+  /* Long hero titles get a wider column (see "HERO — long titles" in style.css). */
+  function tagLongHeroTitles(){
+    document.querySelectorAll('.hero h1').forEach(h => {
+      if(h.classList.contains('hero-title--long') || h.classList.contains('hero-title--xlong')) return;
+      const n = h.textContent.trim().length;
+      if(n > 70) h.classList.add('hero-title--xlong');
+      else if(n > 36) h.classList.add('hero-title--long');
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
+    tagLongHeroTitles();
     await injectPartial('#header-slot', 'partials/header.html');
     await injectPartial('#footer-slot', 'partials/footer.html');
 

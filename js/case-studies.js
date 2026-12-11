@@ -118,6 +118,12 @@ export function relatedCaseStudies(all, current) {
     .sort((a, b) => caseStudySortKey(b) - caseStudySortKey(a));
 }
 
+/* Long titles get a wider hero column (CSS: "HERO — long titles"). */
+function heroTitleClass(title) {
+  const n = String(title || '').replace(/<[^>]*>/g, '').trim().length;
+  return n > 70 ? 'hero-title--xlong' : n > 36 ? 'hero-title--long' : '';
+}
+
 const CS_PER_PAGE = 3;
 
 /* Detail page — same layout language as the article page (article.html):
@@ -169,7 +175,7 @@ export function renderCaseStudyDetail(cs, related) {
       <div class="hero-inner">
         <div class="hero-content" style="grid-column:1/-1; text-align:center;">
           <span class="hero-eyebrow">${cs.eyebrow}</span>
-          <h1>${cs.title}</h1>
+          <h1 class="${heroTitleClass(cs.title)}">${cs.title}</h1>
           <p class="hero-lede" style="max-width:60ch; margin-inline:auto;">${cs.client} • ${cs.period} • ${cs.location}</p>
           ${metricsBlock}
         </div>
